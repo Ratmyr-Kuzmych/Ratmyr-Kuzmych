@@ -2,27 +2,39 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>RK TEST - 3D Hub</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dedglitch Technologies — 3D Engine Panel</title>
+    <link rel="icon" sizes="64x64" href="IconImgRke.png" type="image/png">
     <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
     <link rel="stylesheet" href="styler.css">
+    <style>
+        .aero-model-badge {
+            font-size: 0.7rem;
+            letter-spacing: 1.5px;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+    </style>
 </head>
 <body class="workspace-body">
 
     <div id="control-panel">
+        <div class="aero-model-badge">Dedglitch Technologies</div>
         <h2>3D Systems Panel</h2>
-        
-        <div id="button-container" style="display: flex; flex-direction: column; gap: 12px;"></div>
+
+        <div id="button-container"></div>
 
         <a href="index.html" class="home-link">← RETURN TO INDEX</a>
     </div>
 
     <div id="display-area">
         <div id="model-title">INITIALIZING INVENTORY ENGINE...</div>
-        
+
         <model-viewer id="main-viewer"
-                      src="" 
-                      alt="3D Live View Asset Content" 
-                      auto-rotate 
+                      src=""
+                      alt="3D Live View Asset Content"
+                      auto-rotate
                       camera-controls>
         </model-viewer>
     </div>
@@ -32,34 +44,30 @@
         const title = document.getElementById('model-title');
         const btnContainer = document.getElementById('button-container');
 
-        // 1. Fetch the model array straight from your models.json list
         fetch('models.json')
-            .then(response => response.json())
+            .then(response => {
+                if (!response.ok) throw new Error("models.json missing");
+                return response.json();
+            })
             .then(modelsList => {
                 modelsList.forEach((fileName, index) => {
                     const fullPath = `models/${fileName}`;
-                    
-                    // Convert file string name to a tactical system label (e.g. "PcOnDeskShelf.glb" -> "PCONDESKSHELF SYSTEM")
                     const cleanName = fileName.replace('.glb', '').toUpperCase() + ' SYSTEM';
 
-                    // 2. Build the rigid console menu button
                     const button = document.createElement('button');
                     button.className = 'model-btn';
                     button.innerText = cleanName;
-                    
-                    // Attach runtime hot-reloader execution function
+
                     button.onclick = function() {
                         switchModel(this, fullPath);
                     };
 
-                    // 3. Set the first item in the list as default view on system boot
                     if (index === 0) {
                         button.classList.add('active');
                         viewer.setAttribute('src', fullPath);
                         title.innerText = `ACTIVE RUNTIME: ${fullPath}`;
                     }
 
-                    // Append to sidebar layer matrix
                     btnContainer.appendChild(button);
                 });
             })
@@ -68,7 +76,6 @@
                 title.innerText = "SYSTEM ERROR: FAILED TO PARSE DATA FILE MAP";
             });
 
-        // Frame switcher context engine logic
         function switchModel(buttonElement, modelFilePath) {
             viewer.setAttribute('src', modelFilePath);
             title.innerText = `ACTIVE RUNTIME: ${modelFilePath}`;

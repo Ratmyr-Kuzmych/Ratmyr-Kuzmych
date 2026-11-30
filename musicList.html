@@ -2,10 +2,11 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>RK TEST - Audio Terminal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dedglitch Technologies — Audio Stream Deck</title>
+    <link rel="icon" sizes="64x64" href="IconImgRke.png" type="image/png">
     <link rel="stylesheet" href="styler.css">
     <style>
-        /* Layout Framework for Audio Matrix */
         .audio-container {
             display: flex;
             height: 100vh;
@@ -14,12 +15,13 @@
             overflow: hidden;
         }
 
-        /* 🎛️ CENTRAL CONTROL STATION DECK PANEL */
+        /* Smoked Aero Glass Deck Sidebar */
         #deck-panel {
-            width: 360px;
-            background-color: var(--panel-solid);
-            border-right: 3px double var(--neon-cyan);
-            padding: 25px;
+            width: 350px;
+            background: rgba(14, 18, 26, 0.82);
+            backdrop-filter: blur(16px);
+            border-right: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 24px;
             display: flex;
             flex-direction: column;
             gap: 20px;
@@ -27,52 +29,59 @@
             box-sizing: border-box;
         }
 
-        #deck-panel h2 {
-            margin: 0;
-            font-size: 1.2rem;
-            color: var(--neon-cyan);
-            letter-spacing: 2px;
+        .deck-brand {
+            font-size: 0.7rem;
+            letter-spacing: 1.5px;
+            color: var(--text-secondary);
             text-transform: uppercase;
-            text-shadow: 0 0 8px rgba(0, 234, 255, 0.4);
-            border-bottom: 1px dashed var(--border-frame);
-            padding-bottom: 10px;
         }
 
-        /* Tactical Audio Player Subassembly */
+        #deck-panel h2 {
+            margin: 0;
+            font-size: 1.15rem;
+            color: var(--text-primary);
+            letter-spacing: 1.8px;
+            text-transform: uppercase;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+            padding-bottom: 12px;
+        }
+
         .player-chassis {
-            background: #05070d;
-            border: 1px solid var(--border-frame);
-            padding: 15px;
+            background: var(--glass-surface);
+            border-top: 1px solid rgba(255, 255, 255, 0.28);
+            border-left: 1px solid rgba(255, 255, 255, 0.14);
+            border-right: 1px solid rgba(255, 255, 255, 0.14);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.8);
+            border-radius: 8px;
+            padding: 16px;
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 14px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
         }
 
         #track-title {
-            font-family: monospace;
             font-size: 0.8rem;
-            color: var(--neon-green);
-            text-transform: uppercase;
+            font-weight: 600;
+            color: var(--text-primary);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            text-shadow: 0 0 6px rgba(0, 255, 122, 0.3);
         }
 
-        /* Retro stylized raw HTML audio overrides */
         audio {
             width: 100%;
-            height: 32px;
+            height: 34px;
             outline: none;
-            filter: invert(1) hue-rotate(180deg); /* Blends standard browser controls into retro theme */
-            opacity: 0.85;
+            border-radius: 6px;
+            filter: invert(1) hue-rotate(180deg) contrast(0.92);
+            opacity: 0.9;
         }
 
         audio:hover {
             opacity: 1;
         }
 
-        /* 🛰️ AUDIO INVENTORY GRID MATRIX */
         #inventory-area {
             flex-grow: 1;
             display: flex;
@@ -81,9 +90,10 @@
         }
 
         .inventory-header {
-            padding: 20px 30px;
-            background-color: var(--panel-solid);
-            border-bottom: 1px solid var(--border-frame);
+            padding: 16px 28px;
+            background: rgba(14, 18, 26, 0.82);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.24);
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -91,129 +101,138 @@
 
         .inventory-header h1 {
             margin: 0;
-            font-size: 1.3rem;
+            font-size: 1.2rem;
             letter-spacing: 2px;
-            color: var(--text-white);
+            color: var(--text-primary);
         }
 
         .music-grid {
             flex-grow: 1;
             overflow-y: auto;
-            padding: 30px;
+            padding: 26px;
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
             gap: 16px;
             min-height: 0;
         }
 
-        /* Interactive Audio Cassette Rack Item */
         .track-card {
-            background: #0b111e;
-            border: 1px solid var(--border-frame);
-            padding: 15px;
+            background: rgba(16, 20, 28, 0.72);
+            backdrop-filter: blur(10px);
+            border-radius: 9px;
+            padding: 14px 16px;
             display: flex;
             align-items: center;
-            gap: 15px;
+            gap: 14px;
             cursor: pointer;
-            transition: all 0.15s ease;
             user-select: none;
+            border-top: 1px solid rgba(255, 255, 255, 0.26);
+            border-left: 1px solid rgba(255, 255, 255, 0.12);
+            border-right: 1px solid rgba(255, 255, 255, 0.12);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.75);
+            box-shadow: 0 5px 14px rgba(0, 0, 0, 0.45);
+            transition: all 0.16s ease;
         }
 
         .track-card:hover {
-            border-color: var(--neon-green);
-            box-shadow: 0 0 10px rgba(0, 255, 122, 0.15);
-            background: rgba(0, 255, 122, 0.02);
+            border-top-color: rgba(255, 255, 255, 0.52);
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-1px);
         }
 
         .track-card.active-runtime {
-            border-color: var(--neon-pink);
-            box-shadow: inset 0 0 10px rgba(255, 47, 146, 0.15);
-            background: rgba(255, 47, 146, 0.03);
+            border-top-color: #ffffff;
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65), 0 0 14px rgba(255, 255, 255, 0.14);
         }
 
         .track-icon {
-            font-size: 1.5rem;
-            color: var(--text-gray);
-        }
-
-        .track-card.active-runtime .track-icon {
-            color: var(--neon-pink);
-            animation: pulse-glow 1.5s infinite ease-in-out;
+            width: 36px;
+            height: 36px;
+            border-radius: 7px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            color: var(--text-primary);
+            background: var(--glass-surface);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            flex-shrink: 0;
         }
 
         .track-meta {
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: 3px;
         }
 
         .track-name {
-            font-size: 0.85rem;
-            font-weight: bold;
-            color: var(--text-white);
+            font-size: 0.86rem;
+            font-weight: 600;
+            color: var(--text-primary);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
 
         .track-path {
-            font-size: 0.7rem;
-            color: var(--text-gray);
-            font-family: monospace;
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
-        @keyframes pulse-glow {
-            0% { opacity: 0.5; }
-            50% { opacity: 1; }
-            100% { opacity: 0.5; }
-        }
-
-        /* Webkit layout standard scrollbar adjustments */
         .music-grid::-webkit-scrollbar {
             width: 6px;
         }
         .music-grid::-webkit-scrollbar-track {
-            background: #05070d;
-            border-left: 1px solid var(--border-frame);
+            background: rgba(5, 7, 13, 0.6);
         }
         .music-grid::-webkit-scrollbar-thumb {
-            background: var(--border-frame);
+            background: rgba(255, 255, 255, 0.2);
             border-radius: 3px;
         }
         .music-grid::-webkit-scrollbar-thumb:hover {
-            background: var(--neon-cyan);
+            background: rgba(255, 255, 255, 0.45);
         }
 
         .return-btn {
             margin-top: auto;
-            color: var(--neon-pink);
+            color: var(--text-primary);
             text-decoration: none;
-            border: 1px solid var(--neon-pink);
+            border-top: 1px solid rgba(255, 255, 255, 0.32);
+            border-left: 1px solid rgba(255, 255, 255, 0.16);
+            border-right: 1px solid rgba(255, 255, 255, 0.16);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.75);
+            border-radius: 7px;
             padding: 10px;
             text-align: center;
-            font-weight: bold;
-            font-size: 0.85rem;
+            font-weight: 600;
+            font-size: 0.82rem;
             letter-spacing: 1px;
-            background: rgba(255, 0, 85, 0.05);
+            background: var(--glass-surface);
+            transition: all 0.15s ease;
         }
 
         .return-btn:hover {
-            background: var(--neon-pink);
-            color: var(--text-white);
-            box-shadow: 0 0 15px rgba(255, 0, 85, 0.5);
+            border-top-color: rgba(255, 255, 255, 0.55);
+            background: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
         }
     </style>
 </head>
 <body class="workspace-body" style="display: block; margin: 0; padding: 0;">
 
     <div class="audio-container">
-        
+
         <div id="deck-panel">
+            <div class="deck-brand">Dedglitch Technologies</div>
             <h2>Audio Deck System</h2>
-            
+
             <div class="player-chassis">
-                <div id="track-title">STREAM STATUS: STANDBY_</div>
+                <div id="track-title">STREAM STATUS: STANDBY</div>
                 <audio id="audio-core-engine" controls controlsList="nodownload" oncontextmenu="return false;"></audio>
             </div>
 
@@ -222,11 +241,10 @@
 
         <div id="inventory-area">
             <div class="inventory-header">
-                <h1 style="color: var(--neon-cyan); text-shadow: 0 0 8px rgba(0, 234, 255, 0.3);">MUZIKA_DIRECTORY_STREAM //</h1>
+                <h1>MUZIKA DIRECTORY STREAM</h1>
             </div>
 
-            <div id="music-grid" class="music-grid">
-                </div>
+            <div id="music-grid" class="music-grid"></div>
         </div>
 
     </div>
@@ -237,7 +255,6 @@
         const audioEngine = document.getElementById('audio-core-engine');
         const trackTitle = document.getElementById('track-title');
 
-        // Fetch execution mapping system
         fetch('musicList.json')
             .then(response => {
                 if (!response.ok) throw new Error("Manifest config array missing");
@@ -250,32 +267,25 @@
                     trackCount++;
                     const fullPath = targetFolder + filename;
 
-                    // Building interactive rack chassis elements
                     const card = document.createElement('div');
                     card.className = 'track-card';
 
-                    // Clean name string presentation filter
                     const cleanName = filename.replace(/\.[^/.]+$/, "").replace(/_/g, " ");
 
                     card.innerHTML = `
-                        <div class="track-icon">🎚️</div>
+                        <div class="track-icon">▶</div>
                         <div class="track-meta">
                             <div class="track-name">${cleanName}</div>
-                            <div class="track-path">[SYS_FILE_${trackCount.toString().padStart(3, '0')}] ${filename}</div>
+                            <div class="track-path">[FILE_${trackCount.toString().padStart(3, '0')}] ${filename}</div>
                         </div>
                     `;
 
-                    // Intercepting click routines to dynamically fire new audio data buffers
                     card.onclick = function() {
-                        // Deactivate all active highlight layers
                         document.querySelectorAll('.track-card').forEach(c => c.classList.remove('active-runtime'));
-                        
-                        // Activate current node link
                         card.classList.add('active-runtime');
 
-                        // Deploy audio data stream execution
                         audioEngine.src = fullPath;
-                        trackTitle.innerText = `ACTIVE_STREAM: ${filename}`;
+                        trackTitle.innerText = `PLAYING: ${filename}`;
                         audioEngine.play();
                     };
 
@@ -283,16 +293,15 @@
                 });
 
                 if (trackCount === 0) {
-                    grid.innerHTML = `<div style="color: var(--neon-pink); font-weight: bold; text-align: center; grid-column: 1/-1; padding-top: 40px;">
-                        [WARNING] NO RECOGNIZED AUDIO ASSETS DETECTED IN 'musicList.json'.
+                    grid.innerHTML = `<div style="color: var(--text-secondary); font-weight: bold; text-align: center; grid-column: 1/-1; padding-top: 40px;">
+                        No recognized audio assets in 'musicList.json'.
                     </div>`;
                 }
             })
             .catch(err => {
                 console.error("Database tracking link mapping breakdown:", err);
-                grid.innerHTML = `<div style="color: var(--neon-pink); font-weight: bold; text-align: center; grid-column: 1/-1; padding-top: 40px;">
-                    [CRITICAL ERROR] FAILED TO COMPILE AUDIO BUFFER MAP 'musicList.json'.<br>
-                    VERIFY TARGET FOLDER STRATIFICATION PATTERNS.
+                grid.innerHTML = `<div style="color: var(--text-secondary); font-weight: bold; text-align: center; grid-column: 1/-1; padding-top: 40px;">
+                    Failed to load 'musicList.json'.
                 </div>`;
             });
     </script>

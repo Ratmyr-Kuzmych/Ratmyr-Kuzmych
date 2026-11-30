@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dedglitch Technologies // Video Workflows &amp; @Dedglitch</title>
+    <title>Dedglitch Technologies — Video Workflows</title>
+    <link rel="icon" sizes="64x64" href="IconImgRke.png" type="image/png">
     <link rel="stylesheet" href="styler.css">
     <style>
         .gallery-container {
@@ -13,346 +14,395 @@
         }
 
         .gallery-header {
-            padding: 18px 24px;
-            background-color: var(--panel-solid);
-            border-bottom: 3px double var(--neon-cyan);
+            padding: 16px 26px;
+            background: rgba(14, 18, 26, 0.82);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
         }
 
-        .header-titles h1 {
-            margin: 0 0 4px;
-            font-size: 1.3rem;
+        .gallery-header h1 {
+            margin: 0;
+            font-size: 1.25rem;
             letter-spacing: 2px;
-            text-align: left;
         }
 
         .header-sub {
-            font-size: 0.78rem;
-            color: var(--text-gray);
-        }
-
-        .header-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            align-items: center;
-        }
-
-        .yt-channel-btn {
-            color: var(--neon-green);
-            text-decoration: none;
-            border: 1px solid var(--neon-green);
-            padding: 8px 14px;
-            font-weight: bold;
-            font-size: 0.8rem;
-            letter-spacing: 1px;
-            background: rgba(0, 255, 122, 0.08);
-            transition: all 0.15s ease;
-        }
-
-        .yt-channel-btn:hover {
-            background: var(--neon-green);
-            color: var(--bg-matrix);
-            box-shadow: 0 0 14px rgba(0, 255, 122, 0.45);
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 2px;
         }
 
         .back-btn {
-            color: var(--neon-pink);
+            color: var(--text-primary);
             text-decoration: none;
-            border: 1px solid var(--neon-pink);
-            padding: 8px 14px;
-            font-weight: bold;
+            border-top: 1px solid rgba(255, 255, 255, 0.32);
+            border-left: 1px solid rgba(255, 255, 255, 0.16);
+            border-right: 1px solid rgba(255, 255, 255, 0.16);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.75);
+            border-radius: 7px;
+            padding: 8px 16px;
+            font-weight: 600;
             font-size: 0.8rem;
             letter-spacing: 1px;
-            background: rgba(255, 0, 85, 0.05);
+            background: var(--glass-surface);
             transition: all 0.15s ease;
         }
 
         .back-btn:hover {
-            background: var(--neon-pink);
-            color: var(--text-white);
-            box-shadow: 0 0 15px rgba(255, 0, 85, 0.4);
+            border-top-color: rgba(255, 255, 255, 0.55);
+            background: rgba(255, 255, 255, 0.16);
+            color: #ffffff;
         }
 
-        /* YouTube Channel Hub Banner */
-        .yt-hub-panel {
-            margin: 24px 30px 0;
-            background: var(--panel-solid);
-            border: 1px solid var(--neon-pink);
-            padding: 18px 22px;
+        .section-heading {
+            max-width: 1280px;
+            width: 100%;
+            margin: 26px auto 0;
+            padding: 0 26px 8px;
             display: flex;
-            flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 16px;
-            box-shadow: 0 0 16px rgba(255, 47, 146, 0.14);
-        }
-
-        .yt-hub-info h2 {
-            margin: 0 0 6px;
-            color: var(--neon-pink);
-            font-size: 1rem;
-            letter-spacing: 1.5px;
-        }
-
-        .yt-hub-info p {
-            margin: 0;
-            color: var(--text-gray);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
             font-size: 0.82rem;
-            line-height: 1.45;
-            max-width: 640px;
-        }
-
-        .yt-link-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .yt-pill-link {
-            text-decoration: none;
-            font-size: 0.78rem;
-            font-weight: bold;
-            letter-spacing: 1px;
-            padding: 9px 14px;
-            border: 1px solid var(--neon-cyan);
-            color: var(--neon-cyan);
-            background: rgba(0, 234, 255, 0.06);
-            transition: all 0.15s ease;
-        }
-
-        .yt-pill-link:hover {
-            background: var(--neon-cyan);
-            color: var(--bg-matrix);
-        }
-
-        .section-label {
-            margin: 24px 30px 0;
-            color: var(--neon-green);
-            font-size: 0.85rem;
-            letter-spacing: 2px;
-            border-bottom: 1px dashed var(--border-frame);
-            padding-bottom: 8px;
+            letter-spacing: 1.8px;
+            color: var(--text-secondary);
         }
 
         .gallery-grid {
-            padding: 20px 30px 36px;
+            max-width: 1280px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 18px 26px 32px;
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
             gap: 20px;
         }
 
+        /* Smoked Aero Glass Video Card */
         .video-frame {
-            background: #0b111e;
-            border: 1px solid var(--border-frame);
+            background: rgba(16, 20, 28, 0.74);
+            backdrop-filter: blur(12px);
+            border-radius: 10px;
             padding: 10px;
             display: flex;
             flex-direction: column;
             gap: 10px;
-            transition: all 0.15s ease;
             cursor: pointer;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            border-left: 1px solid rgba(255, 255, 255, 0.14);
+            border-right: 1px solid rgba(255, 255, 255, 0.14);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.8);
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+            transition: all 0.18s ease;
         }
 
         .video-frame:hover {
-            border-color: var(--neon-cyan);
-            box-shadow: 0 0 12px rgba(0, 234, 255, 0.22);
+            border-top-color: rgba(255, 255, 255, 0.55);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75), 0 0 14px rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
         }
 
         .video-preview-wrapper {
             position: relative;
             width: 100%;
             height: 180px;
-            background: #05070d;
-            border: 1px solid rgba(0, 234, 255, 0.12);
+            border-radius: 6px;
+            background: #05070a;
+            border: 1px solid rgba(255, 255, 255, 0.12);
             overflow: hidden;
             display: flex;
             justify-content: center;
             align-items: center;
         }
 
-        .video-preview-wrapper video {
+        .video-preview-wrapper video,
+        .video-preview-wrapper img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             pointer-events: none;
         }
 
+        /* Specular top glass sheen on video preview */
+        .video-preview-wrapper::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(255,255,255,0.12) 0%, transparent 40%);
+            pointer-events: none;
+        }
+
         .play-overlay {
             position: absolute;
-            font-size: 2rem;
-            color: rgba(0, 234, 255, 0.7);
-            text-shadow: 0 0 10px rgba(0, 234, 255, 0.5);
-            transition: transform 0.2s ease, color 0.2s ease;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #ffffff;
+            background: rgba(15, 19, 28, 0.72);
+            backdrop-filter: blur(6px);
+            border-top: 1px solid rgba(255, 255, 255, 0.45);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.8);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
+            transition: transform 0.18s ease, background 0.18s ease;
             z-index: 2;
         }
 
         .video-frame:hover .play-overlay {
-            transform: scale(1.15);
-            color: var(--neon-cyan);
-            text-shadow: 0 0 15px rgba(0, 234, 255, 0.85);
+            transform: scale(1.1);
+            background: rgba(255, 255, 255, 0.22);
         }
 
         .video-meta {
-            font-size: 0.75rem;
-            color: var(--neon-green);
-            text-transform: uppercase;
-            letter-spacing: 1px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: 0.5px;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
-            border-top: 1px dashed var(--border-frame);
-            padding-top: 8px;
+            padding-top: 2px;
         }
 
-        /* Fullscreen Lightbox Overlay */
+        .video-submeta {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+        }
+
+        /* Lightbox Overlay */
         .lightbox-overlay {
             display: none;
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            background: rgba(5, 7, 13, 0.95);
+            inset: 0;
+            background: rgba(4, 6, 10, 0.92);
+            backdrop-filter: blur(10px);
             z-index: 9999;
             justify-content: center;
             align-items: center;
             flex-direction: column;
-            padding: 20px;
-            overflow: hidden;
+            padding: 24px;
         }
 
         .lightbox-content-wrapper {
             position: relative;
-            max-width: 82%;
-            max-height: 75%;
-            width: 100%;
+            width: 82%;
+            max-width: 1040px;
+            aspect-ratio: 16 / 9;
+            max-height: 75vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            border: 2px solid var(--neon-cyan);
-            box-shadow: 0 0 25px rgba(0, 234, 255, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+            border-top: 1px solid rgba(255, 255, 255, 0.4);
+            border-left: 1px solid rgba(255, 255, 255, 0.2);
+            border-right: 1px solid rgba(255, 255, 255, 0.2);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.9);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9);
             background: #000;
         }
 
-        .lightbox-video {
-            max-width: 100%;
-            max-height: 100%;
-            width: auto;
-            height: auto;
+        .lightbox-video,
+        .lightbox-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
             display: block;
             outline: none;
         }
 
         .lightbox-close {
             position: absolute;
-            top: 25px;
-            right: 30px;
-            color: var(--neon-pink);
-            font-family: monospace;
-            font-weight: bold;
-            font-size: 0.9rem;
+            top: 22px;
+            right: 28px;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 0.85rem;
             letter-spacing: 1px;
-            background: rgba(255, 0, 85, 0.08);
-            border: 1px solid var(--neon-pink);
+            background: var(--glass-surface);
+            border-top: 1px solid rgba(255, 255, 255, 0.35);
+            border-left: 1px solid rgba(255, 255, 255, 0.16);
+            border-right: 1px solid rgba(255, 255, 255, 0.16);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.8);
+            border-radius: 6px;
             padding: 8px 16px;
             cursor: pointer;
             z-index: 10001;
         }
 
         .lightbox-close:hover {
-            background: var(--neon-pink);
-            color: var(--text-white);
+            background: rgba(255, 255, 255, 0.2);
+            color: #ffffff;
         }
 
         .lightbox-meta {
-            position: absolute;
-            bottom: 25px;
-            color: var(--neon-green);
-            font-family: monospace;
+            margin-top: 14px;
+            color: var(--text-primary);
             font-size: 0.85rem;
             letter-spacing: 1px;
-            text-transform: uppercase;
-            background: rgba(13, 19, 32, 0.85);
-            padding: 6px 12px;
-            border: 1px dashed rgba(0, 255, 122, 0.35);
-            z-index: 10001;
+            background: rgba(16, 20, 28, 0.85);
+            padding: 7px 16px;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
         }
     </style>
 </head>
-<body style="display: block; min-height: 100vh; margin: 0;">
+<body>
 
     <div class="gallery-container">
         <div class="gallery-header">
-            <div class="header-titles">
-                <h1 style="color: var(--neon-cyan); text-shadow: 0 0 8px rgba(0, 234, 255, 0.4);">VIDEO_WORKFLOWS_REPOSITORY //</h1>
-                <div class="header-sub">DEDGLITCH TECHNOLOGIES • LOCAL WORKFLOW CLIPS &amp; YOUTUBE CHANNEL BRIDGE</div>
+            <div>
+                <h1>VIDEO WORKFLOWS REPOSITORY</h1>
+                <div class="header-sub">Dedglitch Technologies — YouTube Channel Feed (@Dedglitch) &amp; Local Renders</div>
             </div>
-            <div class="header-actions">
-                <a href="https://www.youtube.com/@Dedglitch" target="_blank" rel="noopener noreferrer" class="yt-channel-btn">
-                    ▶ @DEDGLITCH YOUTUBE CHANNEL
-                </a>
-                <a href="index.html" class="back-btn">← RETURN TO INDEX</a>
-            </div>
+            <a href="index.html" class="back-btn">← RETURN TO INDEX</a>
         </div>
 
-        <div class="yt-hub-panel">
-            <div class="yt-hub-info">
-                <h2>YOUTUBE CHANNEL LINK // @DEDGLITCH</h2>
-                <p>
-                    Watch published uploads, Shorts, and workflow breakdowns directly on the official
-                    <strong>@Dedglitch</strong> YouTube channel alongside local test renders from <code>videoList.json</code>.
-                </p>
-            </div>
-            <div class="yt-link-group">
-                <a href="https://www.youtube.com/@Dedglitch" target="_blank" rel="noopener noreferrer" class="yt-pill-link">
-                    CHANNEL HOME ↗
-                </a>
-                <a href="https://www.youtube.com/@Dedglitch/videos" target="_blank" rel="noopener noreferrer" class="yt-pill-link">
-                    ALL VIDEOS ↗
-                </a>
-                <a href="https://www.youtube.com/@Dedglitch/shorts" target="_blank" rel="noopener noreferrer" class="yt-pill-link">
-                    SHORTS FEED ↗
-                </a>
-            </div>
+        <div class="section-heading">
+            <span>YOUTUBE CHANNEL UPLOADS // @DEDGLITCH</span>
+            <span id="yt-status">SYNCING FEED...</span>
         </div>
+        <div id="youtube-grid" class="gallery-grid"></div>
 
-        <div class="section-label">LOCAL REPOSITORY CLIPS // VIDEOS/ (DUK.MP4, 00035.MP4)</div>
-
+        <div class="section-heading">
+            <span>LOCAL WORKFLOW RENDERS // VIDEOS/</span>
+            <span id="local-status">LOADING...</span>
+        </div>
         <div id="video-grid" class="gallery-grid"></div>
     </div>
 
     <div id="video-lightbox" class="lightbox-overlay">
-        <button id="lightbox-close" class="lightbox-close">[X] CLOSE_VIEW</button>
-        <div class="lightbox-content-wrapper">
-            <video id="lightbox-video" class="lightbox-video" controls autoplay></video>
-        </div>
+        <button id="lightbox-close" class="lightbox-close">[X] CLOSE</button>
+        <div class="lightbox-content-wrapper" id="lightbox-stage"></div>
         <div id="lightbox-meta" class="lightbox-meta"></div>
     </div>
 
     <script>
         const targetFolder = 'videos/';
-        const grid = document.getElementById('video-grid');
+        const localGrid = document.getElementById('video-grid');
+        const ytGrid = document.getElementById('youtube-grid');
+        const ytStatus = document.getElementById('yt-status');
+        const localStatus = document.getElementById('local-status');
 
         const lightbox = document.getElementById('video-lightbox');
-        const lightboxVideo = document.getElementById('lightbox-video');
+        const lightboxStage = document.getElementById('lightbox-stage');
         const lightboxMeta = document.getElementById('lightbox-meta');
         const lightboxClose = document.getElementById('lightbox-close');
 
+        function openLocalLightbox(src, label) {
+            lightboxStage.innerHTML = `<video class="lightbox-video" src="${src}" controls autoplay></video>`;
+            lightboxMeta.textContent = label;
+            lightbox.style.display = 'flex';
+        }
+
+        function openYouTubeLightbox(videoId, title) {
+            lightboxStage.innerHTML = `
+                <iframe class="lightbox-iframe"
+                    src="https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0"
+                    title="${title}"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowfullscreen>
+                </iframe>`;
+            lightboxMeta.textContent = `@Dedglitch // ${title}`;
+            lightbox.style.display = 'flex';
+        }
+
+        function deactivateLightbox() {
+            lightbox.style.display = 'none';
+            lightboxStage.innerHTML = '';
+        }
+
+        lightboxClose.onclick = deactivateLightbox;
+        lightbox.onclick = (e) => {
+            if (e.target === lightbox) deactivateLightbox();
+        };
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lightbox.style.display === 'flex') deactivateLightbox();
+        });
+
+        // 1. Load @Dedglitch YouTube Channel Feed directly into the video grid
+        function renderYouTubeVideos(items) {
+            ytGrid.innerHTML = '';
+            items.forEach((item) => {
+                const frame = document.createElement('div');
+                frame.className = 'video-frame';
+                frame.innerHTML = `
+                    <div class="video-preview-wrapper">
+                        <img src="https://i.ytimg.com/vi/${item.id}/hqdefault.jpg" alt="${item.title}" loading="lazy">
+                        <div class="play-overlay">▶</div>
+                    </div>
+                    <div class="video-meta" title="${item.title}">${item.title}</div>
+                    <div class="video-submeta">@Dedglitch • YouTube</div>
+                `;
+                frame.onclick = () => openYouTubeLightbox(item.id, item.title);
+                ytGrid.appendChild(frame);
+            });
+            ytStatus.textContent = `${items.length} VIDEOS`;
+        }
+
+        async function loadYouTubeFeed() {
+            const rssUrl = encodeURIComponent('https://www.youtube.com/feeds/videos.xml?user=Dedglitch');
+            try {
+                const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${rssUrl}`);
+                const data = await res.json();
+                if (data.status === 'ok' && Array.isArray(data.items) && data.items.length > 0) {
+                    const parsed = data.items.map(item => {
+                        const match = (item.link || '').match(/(?:v=|\/shorts\/)([a-zA-Z0-9_-]{11})/);
+                        const id = match ? match[1] : (item.guid || '').split(':').pop();
+                        return { id, title: item.title };
+                    }).filter(v => v.id);
+
+                    if (parsed.length > 0) {
+                        renderYouTubeVideos(parsed);
+                        return;
+                    }
+                }
+                throw new Error('Feed empty');
+            } catch (err) {
+                // Fallback: load optional youtubeList.json if present, or show embedded channel player card
+                fetch('youtubeList.json')
+                    .then(r => r.ok ? r.json() : Promise.reject())
+                    .then(list => renderYouTubeVideos(list))
+                    .catch(() => {
+                        ytStatus.textContent = 'CHANNEL STREAM';
+                        ytGrid.innerHTML = `
+                            <div class="video-frame" style="grid-column: 1 / -1; cursor: default;">
+                                <div class="video-preview-wrapper" style="height: 360px;">
+                                    <iframe
+                                        style="width:100%; height:100%; border:none;"
+                                        src="https://www.youtube.com/embed?listType=user_uploads&list=Dedglitch"
+                                        title="@Dedglitch Uploads"
+                                        allowfullscreen>
+                                    </iframe>
+                                </div>
+                                <div class="video-meta">@Dedglitch — Official YouTube Uploads Player</div>
+                            </div>
+                        `;
+                    });
+            }
+        }
+
+        // 2. Load Local Repository Videos (videoList.json)
         fetch('videoList.json')
             .then(response => {
-                if (!response.ok) throw new Error("JSON file deployment missing");
+                if (!response.ok) throw new Error('JSON file missing');
                 return response.json();
             })
             .then(videoFiles => {
-                let videoCount = 0;
-
-                videoFiles.forEach(filename => {
-                    videoCount++;
-
+                localStatus.textContent = `${videoFiles.length} CLIPS`;
+                videoFiles.forEach((filename, idx) => {
                     const frame = document.createElement('div');
                     frame.className = 'video-frame';
 
@@ -361,7 +411,7 @@
 
                     const vidPreview = document.createElement('video');
                     vidPreview.src = targetFolder + filename;
-                    vidPreview.preload = "metadata";
+                    vidPreview.preload = 'metadata';
                     vidPreview.muted = true;
                     vidPreview.playsInline = true;
 
@@ -372,55 +422,31 @@
                     previewWrapper.appendChild(vidPreview);
                     previewWrapper.appendChild(playIcon);
 
-                    frame.onclick = function() {
-                        lightboxVideo.src = targetFolder + filename;
-                        lightboxMeta.innerText = `[SYS_PREVIEW_MODE] // ${filename}`;
-                        lightbox.style.display = 'flex';
-                        lightboxVideo.play();
-                    };
+                    const label = `[CLIP_${String(idx + 1).padStart(3, '0')}] ${filename}`;
+                    frame.onclick = () => openLocalLightbox(targetFolder + filename, label);
 
                     const meta = document.createElement('div');
                     meta.className = 'video-meta';
-                    meta.innerText = `[SYS_VID_${videoCount.toString().padStart(3, '0')}] ${filename}`;
+                    meta.innerText = filename;
+
+                    const submeta = document.createElement('div');
+                    submeta.className = 'video-submeta';
+                    submeta.innerText = `Local File • videos/${filename}`;
 
                     frame.appendChild(previewWrapper);
                     frame.appendChild(meta);
-                    grid.appendChild(frame);
+                    frame.appendChild(submeta);
+                    localGrid.appendChild(frame);
                 });
-
-                if (videoCount === 0) {
-                    grid.innerHTML = `<div style="color: var(--neon-pink); grid-column: 1/-1; text-align: center; padding-top: 30px; font-weight: bold;">
-                        [WARNING] NO RECOGNIZED ASSETS DEPLOYED INSIDE 'videoList.json'.
-                    </div>`;
-                }
             })
-            .catch(err => {
-                console.error("Database initialization error:", err);
-                grid.innerHTML = `<div style="color: var(--neon-pink); grid-column: 1/-1; text-align: center; padding-top: 30px; font-weight: bold;">
-                    [CRITICAL ERROR] FAILED TO READ 'videoList.json' CORE MAP.<br>
-                    ENSURE FILE IS COMMITTED TO YOUR GIT REPOSITORY AND CASING MATCHES EXACTLY.
+            .catch(() => {
+                localStatus.textContent = '0 CLIPS';
+                localGrid.innerHTML = `<div style="color: var(--text-secondary); grid-column: 1/-1; text-align: center; padding: 24px;">
+                    Could not load <code>videoList.json</code>.
                 </div>`;
             });
 
-        function deactivateLightbox() {
-            lightbox.style.display = 'none';
-            lightboxVideo.pause();
-            lightboxVideo.src = '';
-        }
-
-        lightboxClose.onclick = deactivateLightbox;
-
-        lightbox.onclick = function(e) {
-            if (e.target === lightbox) {
-                deactivateLightbox();
-            }
-        };
-
-        window.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape' && lightbox.style.display === 'flex') {
-                deactivateLightbox();
-            }
-        });
+        loadYouTubeFeed();
     </script>
 </body>
 </html>
