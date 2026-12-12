@@ -6,6 +6,48 @@
     <title>Dedglitch Technologies — Ratmyr Kuzmych</title>
     <link rel="icon" sizes="64x64" href="IconImgRke.png" type="image/png">
     <link rel="stylesheet" href="styler.css">
+    <style>
+        .top-nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .nav-pill {
+            font-size: 11px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #d4dce6;
+            text-decoration: none;
+            padding: 5px 10px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            transition: all 0.18s ease;
+        }
+        .nav-pill:hover, .nav-pill.active {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.35);
+            color: #ffffff;
+        }
+        .resume-strip-label {
+            margin: 22px 0 10px;
+            font-size: 11px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #8f9ba8;
+            text-align: center;
+        }
+        .resume-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+        @media (max-width: 720px) {
+            .resume-grid { grid-template-columns: 1fr; }
+        }
+    </style>
 </head>
 <body class="home-body">
 
@@ -15,19 +57,43 @@
                 <span class="brand-dot"></span>
                 <span class="brand-name">DEDGLITCH TECHNOLOGIES</span>
             </div>
-            <div class="brand-tagline">3D TECHNICAL ART • SYSTEMS &amp; GRAPHICS • CUSTOM FABRICATION</div>
+            <nav class="top-nav-links" aria-label="Primary Navigation">
+                <a href="index.html" class="nav-pill active">Home</a>
+                <a href="resume-3d.html" class="nav-pill">3D &amp; CAD CV</a>
+                <a href="resume-gamedev.html" class="nav-pill">C &amp; GameDev CV</a>
+                <a href="resume-printfarm.html" class="nav-pill">Print Farm CV</a>
+            </nav>
         </div>
 
         <div class="hero-frame">
-            <img class="header-img" src="HeaderImg.png" alt="Dedglitch Technologies Hero" width="940" height="540">
+            <img class="header-img" src="lanternscenebetatestingV3.jpg" alt="Dedglitch Technologies — Lantern Scene Render" width="940" height="540">
             <div class="hero-gloss"></div>
         </div>
 
         <div class="hub-title-block">
-            <h1>SYSTEM WORKSPACE HUB</h1>
-            <p class="lead-copy">Ratmyr Kuzmych — Interactive 3D Engine, Artwork Matrix, Audio Deck &amp; Video Workflows.</p>
+            <h1>RATMYR KUZMYCH</h1>
+            <p class="lead-copy">3D Technical Art • Low-Level C &amp; Graphics • Additive Manufacturing &amp; Hardware</p>
         </div>
 
+        <div class="resume-strip-label">TAILORED RESUMES &amp; QUALIFICATIONS</div>
+        <div class="resume-grid">
+            <a href="resume-3d.html" class="glass-btn">
+                <span>3D ARTIST &amp; CAD</span>
+                <span class="arrow">→</span>
+            </a>
+
+            <a href="resume-gamedev.html" class="glass-btn">
+                <span>C &amp; GAME DEV</span>
+                <span class="arrow">→</span>
+            </a>
+
+            <a href="resume-printfarm.html" class="glass-btn">
+                <span>3D PRINT FARM</span>
+                <span class="arrow">→</span>
+            </a>
+        </div>
+
+        <div class="resume-strip-label">PORTFOLIO &amp; WORKSPACE</div>
         <div class="launcher-grid">
             <a href="3DModels.html" class="glass-btn">
                 <span>3D ENGINE VIEW PANEL</span>
@@ -69,15 +135,14 @@
 
                 <a class="social-tile" href="https://www.printables.com/@Dedglitch_5641058" target="_blank" rel="noopener noreferrer" title="Printables">
                     <img src="Printables.png" alt="Printables" width="44" height="44">
-                    <span>Printables</span>
+                    <span>PRINTABLES</span>
                 </a>
-
             </div>
 
             <div class="contact-bar">
-                <span><strong>Dedglitch Technologies</strong></span>
+                <span><strong>Ratmyr Kuzmych</strong></span>
                 <span class="sep">|</span>
-                <span>335 1st Street East</span>
+                <span>Canada (Open to Relocation)</span>
                 <span class="sep">|</span>
                 <span>1-306-617-2724</span>
                 <span class="sep">|</span>
