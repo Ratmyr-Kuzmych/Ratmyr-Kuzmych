@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume: 3D Print Farm &amp; Additive Manufacturing — Ratmyr Kuzmych</title>
+    <link rel="icon" sizes="64x64" href="IconImgRke.png" type="image/png">
+    <link rel="stylesheet" href="styler.css">
+    <style>
+        .top-nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .nav-pill {
+            font-size: 11px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #d4dce6;
+            text-decoration: none;
+            padding: 5px 10px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            transition: all 0.18s ease;
+        }
+        .nav-pill:hover, .nav-pill.active {
+            background: rgba(255, 255, 255, 0.16);
+            border-color: rgba(255, 255, 255, 0.38);
+            color: #ffffff;
+        }
+        .action-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 16px 0;
+            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+        }
+        .role-badge {
+            font-size: 12px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #9fb3c8;
+            font-weight: 600;
+        }
+        .toolbar-btns {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .action-btn {
+            font-size: 11px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 7px 14px;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+        .action-btn:hover {
+            background: rgba(255, 255, 255, 0.18);
+            border-color: rgba(255, 255, 255, 0.45);
+        }
+        .resume-sheet {
+            background: rgba(14, 17, 22, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: inset 0 0 0 4px rgba(10, 12, 16, 0.9), inset 0 0 0 5px rgba(255, 255, 255, 0.12);
+            border-radius: 8px;
+            padding: 36px 40px;
+            color: #e4e9f0;
+            line-height: 1.55;
+        }
+        .resume-header {
+            text-align: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+            padding-bottom: 16px;
+            margin-bottom: 20px;
+        }
+        .resume-header h1 {
+            margin: 0 0 6px;
+            font-size: 26px;
+            letter-spacing: 0.06em;
+            color: #ffffff;
+        }
+        .resume-meta {
+            font-size: 13px;
+            color: #a8b4c2;
+        }
+        .resume-meta a {
+            color: #c8d6e5;
+            text-decoration: none;
+            border-bottom: 1px dotted rgba(255, 255, 255, 0.3);
+        }
+        .resume-section {
+            margin-bottom: 20px;
+        }
+        .resume-section h2 {
+            font-size: 13px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #8fa6bf;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 4px;
+            margin: 0 0 10px;
+        }
+        .entry-header {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 6px;
+            font-weight: 600;
+            color: #ffffff;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        .entry-date {
+            color: #8f9ba8;
+            font-weight: 400;
+            font-size: 13px;
+        }
+        .resume-sheet ul {
+            margin: 6px 0 12px 18px;
+            padding: 0;
+            font-size: 13.5px;
+            color: #cfd8e3;
+        }
+        .resume-sheet li {
+            margin-bottom: 5px;
+        }
+        @media (max-width: 640px) {
+            .resume-sheet { padding: 22px 18px; }
+        }
+        @media print {
+            body { background: #ffffff !important; color: #000000 !important; }
+            .glass-header-bar, .action-toolbar, .footer-nav { display: none !important; }
+            .aero-shell { box-shadow: none !important; border: none !important; padding: 0 !important; max-width: 100% !important; }
+            .resume-sheet {
+                background: #ffffff !important;
+                color: #111111 !important;
+                border: 2px solid #000000 !important;
+                box-shadow: inset 0 0 0 3px #ffffff, inset 0 0 0 4px #000000 !important;
+                border-radius: 0 !important;
+                padding: 24px 28px !important;
+            }
+            .resume-header h1, .entry-header { color: #000000 !important; }
+            .resume-meta, .resume-meta a, .entry-date, .resume-sheet ul, .resume-section h2 { color: #222222 !important; border-color: #cccccc !important; }
+        }
+    </style>
+</head>
+<body class="home-body">
+
+    <div class="aero-shell">
+        <div class="glass-header-bar">
+            <div class="brand-identity">
+                <span class="brand-dot"></span>
+                <span class="brand-name">DEDGLITCH TECHNOLOGIES</span>
+            </div>
+            <nav class="top-nav-links" aria-label="Resume Navigation">
+                <a href="index.html" class="nav-pill">Home</a>
+                <a href="resume-3d.html" class="nav-pill">3D &amp; CAD CV</a>
+                <a href="resume-gamedev.html" class="nav-pill">C &amp; GameDev CV</a>
+                <a href="resume-printfarm.html" class="nav-pill active">Print Farm CV</a>
+            </nav>
+        </div>
+
+        <div class="action-toolbar">
+            <span class="role-badge">Track 03 // 3D Print Farm &amp; Additive Manufacturing</span>
+            <div class="toolbar-btns">
+                <button type="button" class="action-btn" onclick="window.print()">Print / Save PDF</button>
+                <a href="resume_print_farm.pdf" download class="action-btn">Download PDF File</a>
+            </div>
+        </div>
+
+        <article class="resume-sheet">
+            <header class="resume-header">
+                <h1>RATMYR KUZMYCH</h1>
+                <div class="resume-meta">
+                    Phone: 1-306-617-2724 &nbsp;|&nbsp;
+                    Email: <a href="mailto:ratmyrk@gmail.com">ratmyrk@gmail.com</a> &nbsp;|&nbsp;
+                    <a href="mailto:kuzmychratmyr@gmail.com">kuzmychratmyr@gmail.com</a><br>
+                    Portfolio: <a href="https://ratmyr-kuzmych.github.io/Ratmyr-Kuzmych/">ratmyr-kuzmych.github.io/Ratmyr-Kuzmych</a> &nbsp;|&nbsp;
+                    Printables: <a href="https://www.printables.com/@Dedglitch_5641058" target="_blank" rel="noopener noreferrer">@Dedglitch</a>
+                </div>
+            </header>
+
+            <section class="resume-section">
+                <h2>Objective</h2>
+                <p style="margin:0; font-size:13.5px;">3D Print Farm Operator, Additive Manufacturing Technician, or Hardware Prototyping role utilizing hands-on FDM printer maintenance, slicing optimization, and functional part design.</p>
+            </section>
+
+            <section class="resume-section">
+                <h2>Education</h2>
+                <div class="entry-header">
+                    <span>Rosetown Central High School — Rosetown, SK</span>
+                    <span class="entry-date">2020 – 2026 (Graduated)</span>
+                </div>
+            </section>
+
+            <section class="resume-section">
+                <h2>Experience &amp; Projects</h2>
+
+                <div class="entry-header">
+                    <span>Independent 3D Printing &amp; Hardware Storefront Operator (eBay / Printables)</span>
+                    <span class="entry-date">2026 – Present</span>
+                </div>
+                <ul>
+                    <li>Operated and maintained Prusa MK4S and Prusa MINI+ FDM printers to manufacture custom functional components, replacement household parts, and original models for direct sale and online distribution.</li>
+                    <li>Published original, print-tested designs on Printables, achieving 70+ downloads and 20+ likes across initial releases, while managing product testing, quality control, and shipping logistics on eBay.ca.</li>
+                </ul>
+
+                <div class="entry-header">
+                    <span>Functional CAD &amp; Tooling Designer</span>
+                    <span class="entry-date">2025 – Present</span>
+                </div>
+                <ul>
+                    <li>Designed custom printer accessories and mechanical parts in SolidWorks and Autodesk Fusion—including custom spool holders for the Prusa MINI+, threaded fasteners, bearing mounts, and pulley assemblies—engineered for reliable 0.4 mm nozzle FDM printing without unnecessary supports.</li>
+                </ul>
+
+                <div class="entry-header">
+                    <span>Computer Repair Technician &amp; Hardware Refurbisher</span>
+                    <span class="entry-date">2024 – 2026</span>
+                </div>
+                <ul>
+                    <li>Disassembled, repaired, and upgraded laptops, workstations, and mobile electronics; tested and refurbished used storage drives and hardware components for resale.</li>
+                </ul>
+
+                <div class="entry-header">
+                    <span>Sports Official (Hockey &amp; Soccer Referee)</span>
+                    <span class="entry-date">2022 – 2023</span>
+                </div>
+            </section>
+
+            <section class="resume-section" style="margin-bottom:0;">
+                <h2>Skills &amp; Abilities</h2>
+                <ul>
+                    <li><strong>FDM Hardware &amp; Operations:</strong> Prusa MK4S, Prusa MINI+, 0.4 mm nozzle calibration, bed adhesion tuning, filament spool management, and continuous print-batch quality inspection.</li>
+                    <li><strong>Materials &amp; Slicing:</strong> PrusaSlicer profiling, structural print orientation, infill/wall optimization, and printing with PETG, flexible TPU, and PLA.</li>
+                    <li><strong>CAD &amp; Prototyping:</strong> SolidWorks (2021/2022), Autodesk Fusion, and Blender for rapid part iteration, fit-testing, and reverse-engineering broken components.</li>
+                    <li><strong>Mechanical &amp; Electronics Repair:</strong> Component teardown, part replacement, belt/bearing assembly troubleshooting, and basic micro-soldering.</li>
+                </ul>
+            </section>
+        </article>
+
+        <div class="footer-nav" style="margin-top:18px;">
+            <div class="contact-bar">
+                <span><strong>Dedglitch Technologies</strong></span>
+                <span class="sep">|</span>
+                <span><a href="index.html">← Back to Hub</a></span>
+                <span class="sep">|</span>
+                <span>1-306-617-2724</span>
+                <span class="sep">|</span>
+                <a href="mailto:ratmyrk@gmail.com">ratmyrk@gmail.com</a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
