@@ -1,0 +1,35 @@
+{
+  "items": [
+    {
+      "title": "LETS MAKE A LANTERN FOR THE CONTEST! \u2014 DEDGLITCH",
+      "date": "2026 \u2013 Present",
+      "badge": "YOUTUBE \u2022 01:41:58",
+      "duration": "01:41:58",
+      "youtubeUrl": "https://www.youtube.com/watch?v=AuJT2lqX5Gk",
+      "image": "",
+      "description": "Step-by-step Blender 4.5.3 hard-surface 3D modeling, manual vertex sculpting, custom procedural shaders, and rigging of an ornamental hanging lantern designed for 3D printing and digital environments.",
+      "buttonText": "WATCH ON YOUTUBE \u2192",
+      "link": "https://www.youtube.com/watch?v=AuJT2lqX5Gk"
+    },
+    {
+      "title": "PRINTABLES 3D CATALOG: FUNCTIONAL HARDWARE & LANTERNS",
+      "date": "2026 \u2013 Present",
+      "badge": "PRINTABLES \u2022 70+ DOWNLOADS",
+      "youtubeUrl": "",
+      "image": "IconImgRke.png",
+      "description": "Original 3D printable mechanical designs, replacement tooling, and contest-entry lanterns modeled in SolidWorks and Autodesk Fusion. Fully print-tested on Prusa MK4S & MINI+.",
+      "buttonText": "VIEW ON PRINTABLES \u2192",
+      "link": "https://www.printables.com/@Dedglitch_5641058"
+    },
+    {
+      "title": "ARTWORK MATRIX & 3D VIEWER: ENGINE EXHIBIT",
+      "date": "2025 \u2013 Present",
+      "badge": "ARTWORK & 3D VIEWER",
+      "youtubeUrl": "",
+      "image": "IconImgRke.png",
+      "description": "Procedural environment rendering, p5.js interactive shader experiments, 1990s cel-shaded compositing chains, and live 3D web interactive viewport testing.",
+      "buttonText": "OPEN ARTWORK & 3D \u2192",
+      "link": "index.html"
+    }
+  ]
+}

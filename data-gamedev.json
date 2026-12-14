@@ -1,0 +1,35 @@
+{
+  "items": [
+    {
+      "title": "ITCH.IO: EPIC DEDGLITCH DEMO & DELTER BUILDS",
+      "date": "2025 \u2013 Present",
+      "badge": "ITCH.IO \u2022 WINDOWS BUILDS",
+      "youtubeUrl": "",
+      "image": "IconImgRke.png",
+      "description": "Playable standalone Windows builds including Epic Dedglitch Demo Version #1, Delter Version 1.0.01, and Delter OLD edition 1.2. Retro 3D graphics, pixel art assets, and custom combat mechanics.",
+      "buttonText": "PLAY ON ITCH.IO \u2192",
+      "link": "https://dedglitch.itch.io/"
+    },
+    {
+      "title": "EPIC DEDGLITCH DEMO RUNS ON XP \u2014 DEDGLITCH",
+      "date": "2025 \u2013 Present",
+      "badge": "YOUTUBE DEVLOG \u2022 00:42",
+      "duration": "00:42",
+      "youtubeUrl": "https://www.youtube.com/watch?v=9MEuFTlgwKs",
+      "image": "",
+      "description": "Custom retro 3D graphics engine, raycasters, and software raytracers running on 32-bit Windows XP targeting strict memory limits (512MB RAM). Written from scratch in pure C using Code::Blocks, MinGW, and OpenGL/GLFW.",
+      "buttonText": "WATCH ON YOUTUBE \u2192",
+      "link": "https://www.youtube.com/watch?v=9MEuFTlgwKs"
+    },
+    {
+      "title": "GITHUB REPOSITORIES & P5.JS SKETCHES",
+      "date": "2024 \u2013 Present",
+      "badge": "REPOSITORIES & SKETCHES",
+      "youtubeUrl": "",
+      "image": "IconImgRke.png",
+      "description": "Open-source low-level C projects, character-level recurrent neural networks (RNN) written from scratch in C, and interactive p5.js mathematical graphics prototypes.",
+      "buttonText": "VIEW GITHUB \u2192",
+      "link": "https://github.com/Ratmyr-Kuzmych"
+    }
+  ]
+}

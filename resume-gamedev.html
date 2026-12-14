@@ -66,10 +66,147 @@
             border: 1px solid rgba(255, 255, 255, 0.22);
             cursor: pointer;
             transition: all 0.18s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
         }
         .action-btn:hover {
             background: rgba(255, 255, 255, 0.18);
             border-color: rgba(255, 255, 255, 0.45);
+        }
+        .section-kicker {
+            font-size: 12px;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #d4dce6;
+            font-weight: 600;
+            margin: 22px 0 12px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .proof-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-bottom: 26px;
+        }
+        .proof-row {
+            display: grid;
+            grid-template-columns: 240px 1fr auto;
+            gap: 18px;
+            align-items: center;
+            padding: 14px;
+            background: rgba(14, 17, 22, 0.78);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 8px;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+        .proof-row:hover {
+            border-color: rgba(255, 255, 255, 0.32);
+            background: rgba(20, 25, 33, 0.88);
+        }
+        .proof-thumb-wrap {
+            position: relative;
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            background: #090b0f;
+        }
+        .proof-thumb {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.25s ease;
+        }
+        .proof-row:hover .proof-thumb {
+            transform: scale(1.03);
+        }
+        .proof-badge {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            font-size: 9.5px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #ffffff;
+            background: rgba(10, 13, 18, 0.86);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            padding: 3px 7px;
+            border-radius: 4px;
+        }
+        .proof-play-icon {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(12, 15, 22, 0.86);
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            padding-left: 2px;
+        }
+        .proof-duration {
+            position: absolute;
+            bottom: 7px;
+            right: 8px;
+            font-size: 10px;
+            color: #e4e9f0;
+            background: rgba(10, 13, 18, 0.88);
+            padding: 2px 6px;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+        }
+        .proof-body {
+            min-width: 0;
+        }
+        .proof-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .proof-title {
+            margin: 0 0 4px;
+            font-size: 14.5px;
+            letter-spacing: 0.04em;
+            color: #ffffff;
+        }
+        .proof-date {
+            font-size: 12px;
+            color: #8f9ba8;
+        }
+        .proof-sublabel {
+            font-size: 10px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #7f95ad;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        .proof-desc {
+            margin: 0;
+            font-size: 13px;
+            line-height: 1.5;
+            color: #c5d0de;
+        }
+        .proof-empty {
+            padding: 16px;
+            border: 1px dashed rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            color: #9fb3c8;
+            font-size: 13px;
         }
         .resume-sheet {
             background: rgba(14, 17, 22, 0.85);
@@ -137,12 +274,16 @@
         .resume-sheet li {
             margin-bottom: 5px;
         }
+        @media (max-width: 820px) {
+            .proof-row { grid-template-columns: 1fr; }
+            .proof-action { display: flex; justify-content: flex-start; }
+        }
         @media (max-width: 640px) {
             .resume-sheet { padding: 22px 18px; }
         }
         @media print {
             body { background: #ffffff !important; color: #000000 !important; }
-            .glass-header-bar, .action-toolbar, .footer-nav { display: none !important; }
+            .glass-header-bar, .action-toolbar, .section-kicker, .proof-list, .footer-nav { display: none !important; }
             .aero-shell { box-shadow: none !important; border: none !important; padding: 0 !important; max-width: 100% !important; }
             .resume-sheet {
                 background: #ffffff !important;
@@ -181,6 +322,10 @@
             </div>
         </div>
 
+        <div class="section-kicker">Proof of Work &amp; Visual Reviews</div>
+        <section id="proof-rows-container" class="proof-list" data-json="data-gamedev.json" aria-label="C and GameDev Proof of Work"></section>
+
+        <div class="section-kicker">Official Resume</div>
         <article class="resume-sheet">
             <header class="resume-header">
                 <h1>RATMYR KUZMYCH</h1>
@@ -189,7 +334,8 @@
                     Email: <a href="mailto:ratmyrk@gmail.com">ratmyrk@gmail.com</a> &nbsp;|&nbsp;
                     <a href="mailto:kuzmychratmyr@gmail.com">kuzmychratmyr@gmail.com</a><br>
                     Portfolio: <a href="https://ratmyr-kuzmych.github.io/Ratmyr-Kuzmych/">ratmyr-kuzmych.github.io/Ratmyr-Kuzmych</a> &nbsp;|&nbsp;
-                    GitHub: <a href="https://github.com/Ratmyr-Kuzmych" target="_blank" rel="noopener noreferrer">github.com/Ratmyr-Kuzmych</a>
+                    GitHub: <a href="https://github.com/Ratmyr-Kuzmych" target="_blank" rel="noopener noreferrer">github.com/Ratmyr-Kuzmych</a> &nbsp;|&nbsp;
+                    Itch.io: <a href="https://dedglitch.itch.io/" target="_blank" rel="noopener noreferrer">dedglitch.itch.io</a>
                 </div>
             </header>
 
@@ -273,5 +419,6 @@
         </div>
     </div>
 
+    <script src="portfolio-showcase.js"></script>
 </body>
 </html>

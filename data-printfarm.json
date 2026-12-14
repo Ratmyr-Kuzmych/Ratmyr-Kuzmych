@@ -1,0 +1,36 @@
+{
+  "items": [
+    {
+      "title": "LETS MAKE A LANTERN FOR THE CONTEST! \u2014 DEDGLITCH",
+      "date": "2026 \u2013 Present",
+      "badge": "YOUTUBE \u2022 01:41:58",
+      "duration": "01:41:58",
+      "youtubeUrl": "https://www.youtube.com/watch?v=AuJT2lqX5Gk",
+      "image": "",
+      "description": "Full breakdown of designing, slicing, testing, and 3D printing a custom functional lantern for a Printables contest. Precision tolerances, assembly fit, and PETG manufacturing on Prusa MK4S.",
+      "buttonText": "WATCH ON YOUTUBE \u2192",
+      "link": "https://www.youtube.com/watch?v=AuJT2lqX5Gk"
+    },
+    {
+      "title": "PRUSA MK4S & MINI+ PRINT SHOP & CAD",
+      "date": "2025 \u2013 Present",
+      "badge": "PRINT FARM \u2022 ACTIVE SHOP",
+      "youtubeUrl": "",
+      "image": "IconImgRke.png",
+      "description": "FDM batch production operations and mechanical part prototyping on Prusa MK4S and MINI+. Tolerance-fit SolidWorks & Fusion CAD designs, custom spool holders, and functional hardware fixtures.",
+      "buttonText": "VIEW ON PRINTABLES \u2192",
+      "link": "https://www.printables.com/@Dedglitch_5641058"
+    },
+    {
+      "title": "EPIC DEDGLITCH DEMO RUNS ON XP \u2014 HARDWARE & ENGINE TEST",
+      "date": "2024 \u2013 Present",
+      "badge": "XP HARDWARE DEMO \u2022 00:42",
+      "duration": "00:42",
+      "youtubeUrl": "https://www.youtube.com/watch?v=9MEuFTlgwKs",
+      "image": "",
+      "description": "Legacy hardware refurbishment, OS deployment, and resource-constrained execution testing of custom software on a Windows XP testbed.",
+      "buttonText": "WATCH ON YOUTUBE \u2192",
+      "link": "https://www.youtube.com/watch?v=9MEuFTlgwKs"
+    }
+  ]
+}
